@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>ReCollection App Case Study</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <script src="https://kit.fontawesome.com/65b3ee21ca.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link href="styles.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav aria-label="Main Nav" class="main-nav" >
+        <ul>
+            <li><a href="index.html#work">work</a></li>
+            <li><a href="index.html#about">about</a></li>
+            <li><a href="index.html#contact">contact</a></li>
+        </ul>
+    </nav>
+    <main class="case-study">
+        <nav aria-label="Case study sections" class="side-nav">
+            <ul>
+                <li><a href="#summary">Summary</a></li>
+                <li><a href="#background">Background</a></li>
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#testing">Testing</a></li>
+                <li><a href="#final-product">Final Product</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+            </ul>
+        </nav>
+        </section>
+        <section class="case-study-content">
+            <div id="summary">
+                <img class="image-large hero-image" src="Images/recollection-mockup.jpg" alt="mockup of ReCollection screens">
+                <div class="labels">
+                    <span class="project-label">UX Research</span>
+                    <span class="project-label">Mobile UI Design</span>
+                </div>
+                <h1>Recollection</h1>
+                <p class="section-label">Summary</p>
+                <p>ReCollection is a mobile app that lets collectors buy, sell, and trade collectibles without the anxiety of scalpers, fakes, and unreliable sellers. Our team of five researched, designed, and prototyped it in six weeks for UC Davis's Design Interactive Fall 2025 cohort. I designed the mid- and hi-fidelity screens for making an offer, collections, and wishlists. <a href="https://davisdesigninteractive.medium.com/recollection-a-ux-case-study-b3a9e75a5908">Read the team case study here</a></p>
+                <div class="project-overview">
+                    <div>
+                        <p class="section-label">Timeline:</p>
+                        <p>6 weeks</p>
+                    </div>
+                    <div>
+                        <p class="section-label">Role:</p>
+                        <p>Designer (Research and ideation were collaborative; I designed the mid- and hi-fidelity screens for making an offer, collections, and wishlists.)</p>
+                    </div>
+                    <div>
+                        <p class="section-label">Team:</p>
+                        <p>Grace Asuncion, Kai Luna, Anqi Su, Ian Kim</p>
+                    </div>
+                    <div>
+                        <p class="section-label">Tools:</p>
+                        <p>Figma</p>
+                    </div>
+                </div>
+            </div>
+            <div id="background">
+                <p class="section-label">Background</p>
+                <h2>Ever-growing, unfinished collections</h2>
+                <p>Blind boxes have brought collecting into the mainstream, and with them duplicates and unfinished collections. Collectors are left to wait for restocks or brave the secondhand market.</p>
+            </div>
+            <div id="problem">
+                <p class="section-label">Problem</p>
+                <h2>Secondhand collecting is expensive and risky</h2>
+                <p>Buying and selling secondhand means inflated prices, fakes, and sellers you cannot trust, which drains the fun out of collecting.</p>
+                <div class="callout">
+                    <p><em>“How might we design a digital marketplace for collectibles that empowers collectors to buy, sell, and trade with confidence — reducing inflated prices, discouraging scalpers, and ensuring authenticity and trust?”</em></p>
+                </div>
+            </div>
+            <div id="research">
+                <p class="section-label">Research</p>
+                <h2>What is holding collectors back?</h2>
+                <p>We conducted 10 user interviews, conducted a small survey with 7 responses, and analyzed 11 related platforms.</p>
+                <ul>
+                    <li><strong>Scalpers inflate prices. </strong>Multiple interviewees mentioned this, and some said it made them lose interest in their collections.</li>
+                    <li><strong>Fakes are hard to spot. </strong>Collectors struggled to verify authenticity on online platforms.</li>
+                    <li><strong>Existing platforms feel clunky. </strong>High prices, poor support, and difficult search made finding specific items frustrating.</li>
+                    <li><strong>New sellers cannot build trust. </strong>Only long-term sellers were making sales.</li>
+                </ul>
+                <div class="competitive-analysis">
+                    <div>
+                        <p>Platforms Analyzed</p>
+                        <img src="Images/Competitors logos.png" alt="Mercari, TCG player, POCA, Depop, Nookazon, Reddit, Ebay, Whatnot, Pokemon TCG Pocket, Collectr">
+                    </div>
+                    <div >
+                        <p>Key Takeaways</p>
+                        <div class="key-takeaways">
+                            <div>
+                            <p>Mercari</p>
+                            <ul>
+                                <li>Clean listing layout</li>
+                                <li>Lacks support experiences post-purchasing (reviews, refunds)</li>
+                            </ul>
+                            </div>
+                            <div>
+                                <p>eBay</p>
+                                <ul>
+                                    <li>Emphasis on trust and verification of sellers</li>
+                                    <li>Review system</li>
+                                    <li>Lacks personality</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p>Depop</p>
+                                <ul>
+                                    <li>Very modern UI</li>
+                                    <li>Allows for personalized profiles</li>
+                                    <li>Strong social capabilities</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p>Nookazon</p>
+                                <ul>
+                                    <li>Wish lists</li>
+                                    <li>Offers</li>
+                                    <li>Trading</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <div id="process">
+                <p class="section-label">Process</p>
+                <h2>Narrowing our focus</h2>
+                <div class="unique-list">
+                    <h4 class="large-number">01</h4>
+                    <div>
+                        <h3>Scoping</h3>
+                        <p>Our research left us with ideas for buying, selling, trading, digital collecting, and local communities. We realized this would overwhelm users. Interviewees named buying and selling problems as their main struggle, so we focused on buying, selling, and trading and cut the rest.</p>
+                    </div>
+                </div>
+                <img src="Images/User flows.png" alt="">
+                <div class="unique-list">
+                    <h4 class="large-number">02</h4>
+                    <div>
+                        <h3>Mid-Fidelity Prototyping</h3>
+                        <p>Mid-fidelity prototyping had us refining the flow of the app. Some key decisions at this time included the nav bar links (home, collections, new listing, notifications, and profile). As well as choosing to combine related pages such as collections/ wish lists and notifications/ messages.</p>
+                    </div>
+                </div>
+                <img src="Images/mid-fis.png" alt="">
+            </div>
+            <div id="testing">
+                <p class="section-label">Testing</p>
+                <h2>Excited, but overwhelmed</h2>
+                <p>Each team member ran a usability test with one person, for five tests in total. Testers were excited and said they would use the app, but many got lost making an offer. Because price negotiation and trade offers shared one page, they assumed they had to trade an item and pay cash. I split the flow into a separate price negotiation page and trade offer page.</p>
+                <img src="Images/after testing.png" alt="">
+            </div>
+            <div id="final-product">
+                <p class="section-label">Final Product</p>
+                <p><em><a href="https://davisdesigninteractive.medium.com/recollection-a-ux-case-study-b3a9e75a5908">Hi-fidelity designs by me. View the full prototype here.</a></em></p>
+                <div>
+                    <h2>Design System</h2>
+                    <p>A familiar e-commerce layout builds reliability, Montserrat and Inter keep text readable, and a pink and purple gradient palette adds personality.</p>
+                    <img src="Images/ReCollection Brand Board.png" alt="Board showing the ReCollection logo, typography, color palette, and mascot">
+                </div>
+                <div>
+                    <h3>Making an offer</h3>
+                    <p>Offer with cash (a recommended price or your own) or trade from your collection against the seller's wishlist. A trade deposit protects both sides.</p>
+                    <video class="image-large" width="895" controls autoplay>
+                        <source src="images/Offer video copy.mp4" type="video/mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+                <div>
+                    <h3>Collections</h3>
+                    <p>Track progress toward completing a collection, see what is missing, and share what you would like to trade for. Auto-fill suggestions speed up setup.</p>
+                    <video class="image-large" width="895" controls autoplay>
+                        <source src="images/Collections video.mp4" type="video/mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+                <div>
+                    <h3>Wishlists</h3>
+                    <p>save items from the browser or listings. Public wishlists help other users find trade matches, and shared ones can be edited by collaborators.</p>
+                    <video class="image-large" width="895" controls autoplay>
+                        <source src="images/Wishlists video.mp4" type="video/mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+            </div>
+            <div id="reflection">
+                <div>
+                    <p class="section-label">Reflections</p>
+                    <h3>Balancing fun with trust</h3>
+                    <p>We built trust through trade deposits, reviews, customizable profiles, and a clear UI, and brought in fun through the color palette, logo, and mascot (designed by a teammate, Kai).</p> 
+                </div>
+                <div>
+                    <h3>Collaborating on a shared system</h3>
+                    <p>With a team of five each designing different pages, we had to keep patterns and the design system consistent so the app felt like one product.</p>
+                </div>
+                <div>
+                    <h3>Building confidence in authenticity</h3>
+                    <p>Authenticity was the hardest problem to design for, since a marketplace can’t physically inspect items. Instead, we gave buyers more information to judge for themselves:</p>
+                    <ul>
+                        <li>Required multiple photos so buyers get a thorough look at every listing.</li>
+                        <li>Price trends on listings show when an item is far cheaper or pricier than usual, a signal for both fakes and scalping.</li>
+                        <li>Linkable social profiles help sellers feel like real people, which supports trust for newer sellers.</li>
+                        <li>Trade deposits add accountability to trades.</li>
+                    </ul>
+                    <p>With more time, I’d explore seller verification badges, third-party authentication partnerships, or photo guidelines.</p>
+                </div>
+            </div>
+            <div >
+                <h4>Up Next</h4>
+                <div id="up-next">
+                    <div>
+                        <img class="image-medium" src="Images/sparkz-mockup.jpg" alt="mockup of sparkz website">
+                        <div class="labels">
+                            <span class="small-project-label">Responsive UI</span>
+                            <span class="small-project-label">Wordpress</span>
+                        </div>
+                        <h3><a href="sparkz-website.html">Sparkz Website</a></h3>
+                    </div>
+                    <div>
+                        <img class="image-medium" src="Images/nplh-mockup.jpg" alt="mockup of No Place Like Home poster laying on concrete steps">
+                        <div class="labels">
+                            <span class="small-project-label">Graphic Design</span>
+                            <span class="small-project-label">Branding</span>
+                        </div>
+                        <h3><a href="no-place-like-home.html">No Place Like Home</a></h3>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h2 class="title">Let's Get In Touch</h2>
+        <div class="footer-links">
+            <a class="button" href="https://www.linkedin.com/in/aidan-fontano-6a4520241 ">LinkedIn</a>
+            <a class="button" href="#">Resume</a>
+            <a class="button" href="#">Email</a>
+        </div>
+    </footer>
+    
+</body>
+</html>

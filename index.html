@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>Aidan Fontano Portfolio</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <script src="https://kit.fontawesome.com/65b3ee21ca.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link href="styles.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="script.js" defer></script>
+    
+</head>
+<body>
+    <nav class="main-nav" aria-label="Main">
+        <ul>
+            <li><a href="#work">work</a></li>
+            <li><a href="#about">about</a></li>
+            <li><a href="#contact">contact</a></li>
+        </ul>
+    </nav>
+    <div id="header">
+        <div class="hero-art">
+            <img src="Images/portrait.gif" alt="animated illustration of me typing on laptop">
+            <div class="sticker sticker--laptop-cat" data-hover="0.6">
+                <img src="Images/catOnComputer.svg" alt="">
+            </div>
+            <div class="sticker sticker--graphic">
+                <img src="Images/graphicDesign.svg" alt="graphic design">
+            </div>
+            <div class="sticker sticker--marketing" data-hover="0.3">
+                <img src="Images/marketing.svg" alt="marketing">
+            </div>
+            <div class="sticker sticker--box-cat" data-hover="0.45">
+                <img src="Images/catInBox.svg" alt="">
+            </div>
+            <div class="sticker sticker--standing" data-hover="0.4">
+                <img  src="Images/catSitting.svg" alt="">
+            </div>
+            <div class="sticker sticker--uiux" data-hover="0.2">
+                <img  src="Images/uiUxDesign.svg" alt="UI/UX Design">
+            </div>
+        </div>
+        <div id="intro-header">
+            <h1 class="title">Aidan Fontano</h1>
+            <p class="intro-text">Some placeholder text</p>
+        </div>
+        
+       
+    </div>
+    <main class="home">
+        
+        <article class="projects">
+            <div class="project" id="work">
+            <img class="image-medium" src="Images/sparkz-mockup.jpg" alt="image of laptop sitting on table with the sparkz website displayed">
+            <h2>Sparkz Website</h2>
+            <div>
+                <span class="project-label">Responsive UI</span>
+                <span class="project-label">Wordpress</span>
+            </div>
+            <p>Redesign of a battery storage company’s website to clearly communicate its shift to B2B sales, earning 30.3k search impressions and 990 clicks in under three months.</p>
+            <p class="case-study-link"><a href="sparkz-website.html">View Case Study <span class="visually-hidden">: Sparkz Website</span> <i class="fa-solid fa-arrow-right"></i></a></p>
+            </div>
+            <div class="project">
+                <img class="image-medium" src="Images/recollection-mockup.jpg" alt="mockup of several phones on a table displaying different screens in the recollection app">
+                <h2>ReCollection App</h2>
+                <div>
+                    <span class="project-label">Mobile UI Design</span>
+                    <span class="project-label">UX Research</span>
+                </div>
+                <p>A mobile marketplace app that helps collectors buy, sell, and trade collectibles with confidence, designed with a team of five in six weeks.</p>
+                <p class="case-study-link"><a href="recollection-app.html">View Case Study <span class="visually-hidden">: ReCollection App</span> <i class="fa-solid fa-arrow-right"></i></a></p>
+            </div>
+            <div class="project">
+                <img class="image-medium" src="Images/nplh-mockup.jpg" alt="image of the No Place Like Home poster laying on concrete steps">
+                <h2>No Place Like Home Music Festival</h2>
+                <div>
+                    <span class="project-label">Graphic Design</span>
+                    <span class="project-label">Branding</span>
+                </div>
+                <p>A complete brand identity for a hypothetical country-pop festival, bridging two genres through a pixel-art heart doily logo, poster, ads, and pattern system.</p>
+                <p class="case-study-link"><a href="no-place-like-home.html">View Case Study <span class="visually-hidden">: No Place Like Home Music Festival</span> <i class="fa-solid fa-arrow-right"></i></a></p>
+            </div>
+        </article>
+        
+        
+        <div class="about" id="about">
+            <div id="about-images">
+                <img class="image-medium" src="Images/grad_pic.jpg" alt="Photo of me wearing UC davis graduation stole">
+                <img class="image-medium" src="Images/beach_pic.jpg" alt="Photo of me on the beach">
+            </div>
+            <div class="about-content">
+                <div class="about-me">
+                    <h2>About Me</h2>
+                    <p>Placeholder text</p>
+                </div>
+                <div class="about-me">
+                    <h3>Expereince</h3>
+                    <div id="expereince">
+                        <div>
+                            <p><strong>Digital Marketing Coordinator</strong></p>
+                            <p><em>Sparkz Inc</em></p>
+                        </div>
+                        <p><em>Aug 2026 - Present</em></p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer id="contact">
+        <h2 class="title">Let's Get In Touch</h2>
+        <div class="footer-links">
+            <a class="button" href="https://www.linkedin.com/in/aidan-fontano-6a4520241 ">LinkedIn</a>
+            <a class="button" href="#">Resume</a>
+            <a class="button" href="#">Email</a>
+        </div>
+    </footer>
+</body>
+</html>

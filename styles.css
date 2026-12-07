@@ -1,0 +1,917 @@
+:root {
+  --page-margin: clamp(1.25rem, 0.9rem + 1.5vw, 4rem);
+
+  --fs-title: clamp(5rem, 3.524rem + 6.298vw, 8.5625rem); /* 80px at 375px → 137px at 1280px */
+  --fs-h1:      clamp(2.75rem, 1.403rem + 5.746vw, 6rem);      /* 44 → 96px  */
+  --fs-h2:      clamp(2.25rem, 1.525rem + 3.094vw, 4rem);      /* 36 → 64px  */
+  --fs-h3:      clamp(1.625rem, 1.262rem + 1.547vw, 2.5rem);   /* 26 → 40px  */
+  --fs-p:       16px      /* 16 → 20px  */
+  --fs-caption: clamp(0.875rem, 0.823rem + 0.221vw, 1rem);     /* 14 → 16px  */
+
+  --font-heading: "Urbanist", system-ui, sans-serif;
+  --font-body:    "Urbanist", system-ui, sans-serif;
+  --font-mono:    "DM Mono", ui-monospace, monospace;
+
+  --fw-regular: 400;
+  --fw-bold:    700;
+
+  --color-bg:      #0A0A0A;
+  --color-text:    #F6F6F6;
+  --color-accent-1:#DA4167;
+  --color-accent-2:#F78764;
+  --color-accent-3:#E0FF4F;
+  --color-accent-4:#5BC8AF;
+  --color-accent-5:#4B3F72;
+  --color-muted:   #B0AFBF;
+  --color-light-bg:#222222;
+  --color-stroke:  #333333;
+
+  --radius-lg: clamp(1.25rem, 0.525rem + 3.094vw, 3rem);    /* 20 → 48px */
+  --radius-md: clamp(0.75rem, 0.439rem + 1.326vw, 1.5rem);  /* 12 → 24px */
+  --radius-sm: clamp(0.625rem, 0.47rem + 0.663vw, 1rem);    /* 10 → 16px */
+
+  --nav-gap: clamp(1.25rem, 0.939rem + 1.326vw, 2rem); /* 20 → 32px */
+
+  --btn-pad-x: clamp(1.25rem, 1.2rem + 0.2vw, 1.5rem); /* 20 → 24px */
+  --btn-pad-y: 0.75rem;                                 /* 12px, constant */
+  --gap-md: clamp(0.75rem, 0.439rem + 1.326vw, 1.5rem); /* 12px at 375px → 24px at 1280px */
+  --gap-xl: clamp(3.375rem, 2.702rem + 2.873vw, 5rem); /* 54px at 375px → 80px at 1280px */
+  --section-space: clamp(3.5rem, 1.843rem + 7.072vw, 7.5rem); /* 56px at 375px → 120px at 1280px */
+  --nav-pad-y: clamp(0.5rem, 0.4rem + 0.4vw, 0.75rem); /* 8 → 12px */
+
+  --nav-height: 4.5rem; /* match your top nav's real height */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id]{
+    scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+}
+
+section[id] {
+  scroll-margin-top: 15rem; 
+}
+
+h1, h2, h3, .title {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  margin: 0px;
+}
+
+body, p {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  margin: 0px;
+}
+
+h4, .caption, a, .section-label {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  margin: 0px;
+}
+
+.title  { font-size: var(--fs-title);   line-height: 0.93; }
+h1           { font-size: var(--fs-h1);      line-height: 1.04; }
+h2           { font-size: var(--fs-h2);      line-height: 1.04; }
+h3, h4       { font-size: var(--fs-h3);      line-height: 1.04; }
+p            { font-size: var(--fs-p);       line-height: 1.5; }
+.caption     { font-size: var(--fs-caption); line-height: 1.5; }
+
+h4{
+    color: var(--color-accent-1);
+}
+
+em {
+    font-style: italic;
+    color: var(--color-muted);
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    
+}
+
+main, #header, footer {
+  padding-inline: var(--page-margin);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  
+}
+
+main, #header {
+    max-width: 1280px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+    padding-block: var(--section-space);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+
+.project-label {
+    border-radius: var(--radius-lg);
+    padding: 8px 12px 8px 12px;
+    background-color: inherit;
+    color: var(--color-muted);
+    font-size: var(--fs-caption);
+    border: 1px solid var(--color-muted);
+}
+
+#header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#intro-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-art {
+  position: relative;   /* the stickers position against this */
+  width: 85%;
+  max-width: 37.5rem;   /* whatever size you want the art to top out at */
+  margin-inline: auto;
+}
+
+.hero-art__base {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sticker {
+  position: absolute;
+  height: auto;         /* keeps each sticker's proportions */
+  cursor: pointer;
+}
+
+/* left / top = position of the sticker's top-left corner, width = size,
+   all as a percentage of the full illustration */
+.sticker--laptop-cat { left: 13%; top: 51%; width: 20%; }
+.sticker--graphic    { left: 48%; top: 52%; width: 22%; }
+.sticker--marketing  { left: 28%; top: 66%; width: 22%; }
+.sticker--box-cat    { left: 53%; top: 66%; width: 19%; }
+.sticker--standing   { left: 17%; top: 75%; width: 14%; }
+.sticker--uiux       { left: 37%; top: 83%; width: 30%; }
+
+footer {
+    background-color: var(--color-accent-4);
+    color: #0A0A0A;
+    padding-block: 42px;
+    padding-inline: max(var(--page-margin), calc((100% - 1280px) / 2));
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.footer-links {
+    display: grid;          /* one column by default, so the buttons stack */
+    gap: var(--gap-md);
+    width: 100%;
+}
+
+footer .button {
+    color: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--btn-pad-y) var(--btn-pad-x);
+    background-color: inherit;
+    font-size: var(--fs-caption);
+    border: 1px solid var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all ease-in-out .25s;
+    
+}
+
+footer .button:hover {
+    background-color: var(--color-bg);
+    color: var(--color-accent-4);
+}
+
+footer .button a {
+    color: inherit;
+}
+
+.main-nav {
+     position: sticky;
+    top: 0;
+    z-index: 100;
+    padding-block: var(--nav-pad-y);
+    padding-inline: var(--page-margin);
+    background: var(--color-bg);
+}
+
+.main-nav ul{
+    display: flex;
+    flex-direction: row;
+    list-style-type: none; /* Removes the bullets */
+    padding: 0;            /* Removes default left indentation */
+    margin: 0;             /* Removes default top/bottom spacing */
+    justify-content: center;
+    gap: var(--nav-gap);
+}
+
+.main-nav a {
+    color: var(--color-text);
+    font-size: var(--fs-caption); /* 14 → 16px */
+    padding-block: 0.75rem; /* makes the tap target ~44px tall */
+}
+
+.main-nav a:hover, .main-nav a:active {
+    color: var(--color-accent-1);
+}
+
+img {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+.image-large {
+    border-radius: var(--radius-lg);
+}
+
+.image-medium {
+    border-radius: var(--radius-md);
+}
+
+.image-small {
+    border-radius: var(--radius-sm);
+}
+
+.project {
+    position: relative;
+    cursor: pointer;
+    background-color: var(--color-light-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--gap-md);
+    border: solid 1px var(--color-stroke);
+}
+
+.project, .about-content{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project div {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.project img {
+    max-height: min(625px, 40vh);
+    width: 100%;
+    object-fit: cover;
+}
+
+.case-study-link {
+    text-align: right;
+}
+
+.case-study-link a {
+    color: var(--color-accent-1);
+    padding: .5em;
+    display: inline-block; /* transforms don't work on inline elements */
+}
+
+
+.case-study-link a i,
+.case-study-link a svg{
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.project:hover .case-study-link a i,
+.project:hover .case-study-link a svg,
+.project:focus-within .case-study-link a i,
+.project:focus-within .case-study-link a svg {
+  transform: translateX(4px);
+}
+
+.case-study-link a::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* covers the entire card */
+  z-index: 1;
+  
+}
+
+.about-me{
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+}
+
+#expereince {
+    display: flex;
+    flex-direction: column;
+
+}
+
+#experience div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.about {
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+#about-images {
+  display: grid;
+  width: 100%;
+  max-width: 28rem; /* was 37.5rem, lower this to make both images smaller */
+  margin-inline: auto; /* keeps the pair centered; use margin-right: auto to keep it left-aligned */
+}
+#about-images img {
+  grid-area: 1 / 1;
+  width: 70%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Default layout, applies on every device */
+#about-images img:first-child {
+  justify-self: start;
+  z-index: 2;
+  transform: rotate(3deg);
+}
+#about-images img:last-child {
+  justify-self: end;
+  z-index: 1;
+  transform: rotate(-8deg);
+}
+
+/* Swapped state (set by tapping on touch devices) */
+#about-images.swapped img:first-child {
+  z-index: 1;
+  transform: rotate(7deg);
+}
+#about-images.swapped img:last-child {
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+
+/* Hover devices get the same swapped look on hover */
+@media (hover: hover) {
+  #about-images:hover img:first-child {
+    z-index: 1;
+    transform: rotate(7deg);
+  }
+  #about-images:hover img:last-child {
+    z-index: 2;
+    transform: rotate(-2deg);
+  }
+}
+
+/* -------------------------------------------- case study styling --------------------------------------------------*/
+.case-study-content em a {
+    color: var(--color-muted);
+}
+.case-study-content em {
+    color: var(--color-text);
+}
+.case-study-content a {
+    font-family: var(--fs-p);
+    color: var(--color-accent-3);
+}
+
+.case-study-content img {
+    max-height: 500px;
+    width: fit-content;
+    align-self: center;
+}
+
+.side-nav {
+    display: none;
+}
+
+.side-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.side-nav a {
+  display: block;
+  padding: 0.5rem 0.75rem; /* the extra room is what the colored pill fills */
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-p);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.side-nav a:hover,
+.side-nav a:focus-visible {
+  background: color-mix(in srgb, var(--color-accent-1) 10%, transparent);
+}
+
+.side-nav a[aria-current="true"] {
+  color: var(--color-accent-1);
+  background: color-mix(in srgb, var(--color-accent-1) 12%, transparent);
+}
+
+.hero-image {
+    max-height: 550px;
+    object-fit: cover;
+}
+
+.case-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* mobile: one column that can shrink */
+  gap: var(--gap-md);
+  padding-top: 24px;
+}
+.case-study img {
+  max-width: 100%;
+  height: auto;
+}
+.case-study-content div{
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+}
+.case-study-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+    
+}
+.case-study-content .labels {
+    flex-direction: row;
+    gap: 8px;
+}
+.case-study-content strong {
+    color: var(--color-accent-3);
+}
+.case-study-content .section-label {
+    color: var(--color-accent-1);
+}
+
+.case-study-content ul li {
+    padding-bottom: 16px;
+}
+
+.case-study-content .project-overview .section-label {
+    color: var(--color-accent-3);
+}
+.case-study video {
+  width: 100%;          /* fill the column, scaling up or down */
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: #0a0a0a;  /* shows while the video loads */
+  aspect-ratio: 16 / 9;
+  object-fit: cover; /* fills the box without distortion */
+}
+.case-study-content .project-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* mobile: 1 column, 4 rows */
+}
+.project-overview div {
+    gap: 4px;
+    
+}
+.callout, .project-overview {
+    background-color: var(--color-light-bg);
+    border-radius: var(--radius-md);
+    padding: var(--gap-md);
+    border: solid 1px var(--color-stroke);
+    margin-block: var(--nav-gap);
+}
+.callout strong {
+    color: var(--color-text);
+}
+#final-product div, #responsive-design div, #reflection div, #process div {
+    padding-block: var(--gap-md);
+}
+.Problem ul li {
+    padding-bottom: var(--gap-md);
+}
+
+.case-study-content .annotated-images, .case-study-content .key-takeaways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* mobile: one column */
+  gap: var(--gap-md);
+}
+
+.annotated-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the text card */
+.case-study-content .annotated-images > div > div {
+  position: relative;            /* so it paints above the image */
+  width: 90%;
+  margin-top: -1.5rem;           /* overlaps the bottom of the image */
+  padding: 16px; 
+  background: var(--color-light-bg);           /* a bit lighter than your page background */
+  border-radius: var(--radius-md);
+  border: solid 1px var(--color-stroke);
+}
+
+.case-study-content .annotated-images p {
+  margin: 0;
+  font-size: var(--fs-p);
+  line-height: 1.5;
+}
+
+.annotated-images strong {
+  font-weight: var(--fw-bold);
+}
+
+.annotated-images strong {
+    color: var(--color-text);
+}
+
+
+
+.case-study-content #up-next div {
+    gap: var(--nav-pad-y);
+    background-color: var(--color-light-bg);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-md);
+    padding: 16px 16px 48px 16px;
+}
+
+.case-study-content #up-next div img{
+    height: 200px;
+    
+}
+
+.case-study-content #up-next > div {
+    flex: 1;
+    position: relative; /* the overlay is sized against this */
+    cursor: pointer;
+}
+
+.case-study-content #up-next div h3 a {
+    color: inherit;
+    text-decoration: none;
+    font-family: var(--fs-h3);
+    font-weight: var(--fw-bold);   
+}
+
+.case-study-content #up-next img, .case-study-content .hero-image {
+    width: 100%;
+}
+#up-next div:hover, #up-next div:focus-within {
+    border: 1px solid var(--color-accent-1);
+}
+
+#up-next div a:focus-visible::after {
+    outline: 1px solid var(--color-accent-1);
+    outline-offset: 4px;
+    border-radius: var(--radius-md);
+}
+
+.case-study-content #up-next > div h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.case-study-content #up-next .labels {
+    border: none;
+    padding: 0;
+}
+
+.small-project-label {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-muted);
+    padding: 8px;
+    color: var(--color-muted);
+    font-size: var(--fs-caption);
+}
+
+.competitive-analysis > div:first-child {
+    flex: 1;
+}
+.competitive-analysis > div:last-child {
+    flex: 2;
+}
+
+.key-takeaways > div {
+    background-color: var(--color-light-bg);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-md);
+    padding: var(--nav-pad-y);
+    gap: 0px;
+}
+
+.key-takeaways div ul li {
+    padding: 4px;
+}
+
+.insight-table {
+  width: 100%;
+  table-layout: fixed;        /* two equal columns */
+  border-collapse: separate;  /* required for rounded corners and row gaps */
+  border-spacing: 0 1rem;     /* 0 horizontal, 16px between rows */
+  text-align: left;
+}
+
+.insight-table th {
+    font-family: var(--font-body);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-p);
+    color: var(--color-accent-3);
+    padding: 0;
+}
+
+.insight-table th:last-child {
+  padding-left: 1rem; /* lines up with the arrow */
+}
+
+/* Row "cards" */
+.insight-table td {
+  background: var(--color-light-bg);
+  padding: 1.5rem;
+  vertical-align: middle;
+  font-size: var(--fs-p);
+  line-height: 1.5;
+}
+.insight-table td:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+.insight-table td:last-child {
+  position: relative;
+  padding-left: 4.5rem; /* room for the arrow */
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* Arrow between the columns */
+.insight-table td:last-child::before {
+  content: "→";
+  content: "→" / ""; /* empty alt text so screen readers skip it, in browsers that support it */
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-accent-3);
+}
+
+#process .unique-list div {
+    padding: 0;
+}
+
+/* -------------------------------------- stickers -----------------------------------------------------------*/
+
+.sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-user-drag: none;
+}
+
+/* Square in the top-right corner. JS sets its left, width and height. */
+.fold {
+  position: absolute;
+  inset: 0;                 /* covers the whole sticker */
+  display: none;            /* JS shows it while peeling */
+  pointer-events: none;
+  filter: drop-shadow(-2px 3px 3px rgba(0, 0, 0, 0.3));
+}
+
+.fold__face {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;    /* JS sets the transform and clip-path */
+
+    /* Shows only the sticker's own shape (JS sets --src and the gradient) */
+    -webkit-mask-image: var(--src);
+    mask-image: var(--src);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+.hero-art .sticker-ghost {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: brightness(0) invert(1);
+  opacity: 0.07;
+}
+
+.sticker-ghost img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (min-height: 700px) {
+
+    /* Wrapper around all three .project cards: swap in your real class name */
+    .projects {
+      timeline-scope: --card-2, --card-3;
+    }
+
+    /* Each card that arrives gets its own named timeline */
+    .project:nth-child(2) { view-timeline: --card-2 block; }
+    .project:nth-child(3) { view-timeline: --card-3 block; }
+
+    /* Cards 1 and 2 bury themselves as the next card arrives */
+    .project:nth-child(1),
+    .project:nth-child(2) {
+      animation: bury linear both;
+      animation-range: entry 0% entry 100%;
+    }
+    .project:nth-child(1) { animation-timeline: --card-2; }
+    .project:nth-child(2) { animation-timeline: --card-3; }
+  }
+}
+
+@keyframes bury {
+  to { transform: scale(0.85); filter: brightness(0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker.is-peeling { animation: none; }
+  .sticker { transition: none; }
+}
+@media (max-width: 767px) {
+    .projects >div {
+        margin-bottom: 32px;
+    }
+}
+
+@media (min-width: 768px) {
+    .hero-art {
+        width: 100%;
+    }
+    .side-nav {
+        display: block; /* or flex/grid, whatever your layout needs */
+        position: sticky;
+        top: 6rem; /* clear your sticky top nav, which is about 64-72px tall */
+        align-self: start; /* required, or sticky won't work in a grid */
+    }
+    .case-study {
+        grid-template-columns: 12rem minmax(0, 1fr);
+        gap: var(--gap-xl);
+    }
+    .case-study-content .project-overview  {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columns, 2 rows */
+        
+    }
+    .case-study-content .unique-list {
+        flex-direction: row;
+    }
+    .case-study-content #up-next {
+        flex-direction: row;
+    
+    }   
+    .case-study-content .reflection-images {
+        flex-direction: row;
+    }
+ 
+    .project {
+        position: sticky;
+        top: calc(var(--nav-height) + 1rem);
+        margin-bottom: 10vh;
+    }
+    .project:nth-child(2) { top: calc(var(--nav-height) + 1.5rem); }
+    .project:nth-child(3) { top: calc(var(--nav-height) + 1.75rem); } 
+   
+    
+    
+}
+
+@media (min-width: 1100px) {
+    
+    #header {
+        flex-direction: row-reverse;
+        padding-block: 64px;
+    }
+
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start; /* use center if you want the buttons centered against the title */  
+    }
+
+    .footer-links {
+        width: 12rem;       /* about 190px, matching your Figma button width */
+        flex-shrink: 0;     /* keeps the buttons from squishing next to the big title */
+    }
+
+    footer .title {
+        width: 600px;
+    }
+    
+    .about {
+        flex-direction: row;
+        padding-block: 32px;
+    }
+    .about-content {
+        flex-grow: 1;
+        max-width: 900px;
+    }
+    #expereince {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .case-study-content .annotated-images, .case-study-content .key-takeaways{
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 x 2 */
+    }
+
+    .case-study-content .annotated-images > div > div {
+        width: 90%;                  /* matches the Figma proportions */
+    } 
+    .case-study-content .competitive-analysis {
+        flex-direction: row;
+    }   
+
+    .project {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        grid-template-rows: auto auto auto 1fr;
+        column-gap: 1.25rem;  
+        row-gap: 1rem;                         /* 16px between h2, labels, and paragraph */
+        align-items: start;  
+        transition: box-shadow 0.25s ease;
+    }
+
+    .project img {
+        grid-column: 1;
+        grid-row: 1 / -1;                      /* spans every text row */
+        width: 100%;
+        height: min(480px, 60vh);              /* the image sets the card's height */
+        max-height: none;
+        object-fit: cover;
+    }
+
+    .project > :not(img) {
+        grid-column: 2;
+        margin: 0;                             /* the row-gap handles the spacing */
+    }
+
+    .project h2 {
+        line-height: 1.1;
+    }
+
+    .project > div {
+        gap: 0.5rem;                           /* space between the two labels */
+    }
+
+    .case-study-link {
+        align-self: end;                       /* sits on the bottom edge of the image */
+    }
+
+    .case-study-link a {
+        padding: 0;                            /* see note below */
+    }
+    
+
+    .project:hover {
+        box-shadow: 0 0 0 2px var(--color-accent-1); /* pink outline */
+    }
+}
