@@ -7,6 +7,7 @@
   --fs-h3:      clamp(1.625rem, 1.262rem + 1.547vw, 2.5rem);   /* 26 → 40px  */
   --fs-p:       16px      /* 16 → 20px  */
   --fs-caption: clamp(0.875rem, 0.823rem + 0.221vw, 1rem);     /* 14 → 16px  */
+  --fs-hero: clamp(1.25rem, 1.146rem + 0.442vw, 1.5rem); /* 20px at 375px → 24px at 1280px */
 
   --font-heading: "Urbanist", system-ui, sans-serif;
   --font-body:    "Urbanist", system-ui, sans-serif;
@@ -151,6 +152,36 @@ a {
 #intro-header {
     display: flex;
     flex-direction: column;
+}
+
+#intro-header p {
+    font-size: var(--fs-hero);
+    font-family: var(--font-mono);
+    max-width: 500px;
+}
+
+.intro-text .char {
+  opacity: 0;
+}
+
+.intro-text .char.is-visible {
+  opacity: 1;
+}
+
+/* Blinking caret after the most recent letter */
+.intro-text .char.is-last::after {
+  content: "";
+  display: inline-block;
+  width: 0.6ch; 
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--color-accent-1);
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 .hero-art {
@@ -333,13 +364,13 @@ img {
     gap: var(--gap-md);
 }
 
-#expereince {
+.expereince {
     display: flex;
     flex-direction: column;
 
 }
 
-#experience div {
+.experience div {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -349,6 +380,10 @@ img {
     gap: 32px;
     display: flex;
     flex-direction: column;
+}
+
+.about-me > div > p{
+        padding-bottom: 8px;
 }
 
 #about-images {
@@ -484,8 +519,15 @@ img {
 .case-study-content strong {
     color: var(--color-accent-3);
 }
-.case-study-content .section-label {
-    color: var(--color-accent-1);
+
+
+.section-label {
+    color: var(--color-muted, #8a8a8a); /* grey by default */
+    transition: color 0.3s ease;
+}
+
+.section-label.is-active {
+  color: var(--color-accent-1);
 }
 
 .case-study-content ul li {
@@ -776,6 +818,7 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .sticker.is-peeling { animation: none; }
   .sticker { transition: none; }
+  .section-label { transition: none; }
 }
 @media (max-width: 767px) {
     .projects >div {
@@ -850,11 +893,12 @@ img {
         flex-direction: row;
         padding-block: 32px;
     }
+    
     .about-content {
         flex-grow: 1;
-        max-width: 900px;
+        max-width: 600px;
     }
-    #expereince {
+    .expereince {
         flex-direction: row;
         justify-content: space-between;
     }

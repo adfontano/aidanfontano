@@ -1,10 +1,12 @@
 (function(){
     'use strict'
 
+    
+
     const pair = document.getElementById('about-images');
-    if (window.matchMedia('(hover: none)').matches) {
-    pair.addEventListener('click', () => pair.classList.toggle('swapped'));
-    }   
+    if (pair && window.matchMedia('(hover: none)').matches) {
+      pair.addEventListener('click', () => pair.classList.toggle('swapped'));
+    }
 
     const topNav = document.querySelector('body > nav');
     const setNavHeight = () =>
@@ -12,6 +14,41 @@
 
     setNavHeight();
     new ResizeObserver(setNavHeight).observe(topNav);
+
+//-------------------------------------------- email ------------------------------------------
+
+const emailBtn = document.querySelector('[data-copy]');
+
+if (emailBtn && navigator.clipboard) {
+  const original = emailBtn.textContent;
+  let resetTimer;
+
+  emailBtn.addEventListener('click', async (e) => {
+    e.preventDefault(); // stops the mailto: from opening the mail app
+    try {
+      await navigator.clipboard.writeText(emailBtn.dataset.copy);
+      emailBtn.textContent = 'Copied!';
+      document.getElementById('copy-status').textContent = 'Email address copied to clipboard';
+    } catch {
+      window.location.href = emailBtn.href; // clipboard blocked: open the mail app instead
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => (emailBtn.textContent = original), 1800);
+  });
+}
+
+//-------------------------------------------- section label ------------------------------------------
+const labelObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const label = entry.target.querySelector('.section-label');
+    if (label) label.classList.toggle('is-active', entry.isIntersecting);
+  });
+}, { rootMargin: '-30% 0px -30% 0px' }); // the middle 40% of the screen
+
+document.querySelectorAll('[id]:has( .section-label)').forEach((section) => {
+  labelObserver.observe(section);
+});
 
 //--------------------------------------------- side nav ----------------------------------------------
 
@@ -31,6 +68,64 @@
     const section = document.querySelector(link.getAttribute('href'));
     if (section) observer.observe(section);
     });
+
+
+//--------------------------------------------- typing effect 
+const intro = document.querySelector('.intro-text');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (intro && !reduceMotion) {
+  const text = intro.textContent.trim();
+  intro.textContent = '';
+
+  // Screen readers get the full sentence immediately
+  const full = document.createElement('span');
+  full.className = 'visually-hidden';
+  full.textContent = text;
+
+  // Sighted users get the typed version
+  const typed = document.createElement('span');
+  typed.setAttribute('aria-hidden', 'true');
+
+  const chars = [...text].map((ch) => {
+    const s = document.createElement('span');
+    s.textContent = ch;
+    s.className = 'char';
+    typed.append(s);
+    return s;
+  });
+
+  intro.append(full, typed);
+
+  const BASE = 60;      // average ms per character (was 35)
+const JITTER = 35;    // random +/- variation per character
+const DELAY = 600;    // ms before typing starts
+const PAUSES = { ',': 250, '.': 400 };  // extra pause after punctuation
+
+document.fonts.ready.then(() => {
+  setTimeout(() => {
+    let i = 0;
+
+    const typeNext = () => {
+      if (i >= chars.length) {
+        setTimeout(() => chars[chars.length - 1].classList.remove('is-last'), 1500);
+        return;
+      }        // done; the caret stays on the last letter
+      if (i > 0) chars[i - 1].classList.remove('is-last');
+
+      chars[i].classList.add('is-visible', 'is-last');
+      const ch = chars[i].textContent;
+      i++;
+
+      let wait = BASE + (Math.random() * 2 - 1) * JITTER;
+      if (PAUSES[ch]) wait += PAUSES[ch];
+      setTimeout(typeNext, wait);
+    };
+
+    typeNext();
+  }, DELAY);
+});
+}
 
 //--------------------------------------------- stickers ----------------------------------------------
 const layer = document.createElement('div');
